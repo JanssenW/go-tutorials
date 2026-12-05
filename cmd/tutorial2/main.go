@@ -13,7 +13,7 @@ func main() {
 	fmt.Println("")
 
 	// ARRAYS//
-	//Fixed Length - The array length cano be change afater initialized
+	//Fixed Length - The array length can't be change after initialized
 	//Same type - defined when declaring array, the default values in array will be the default value of its type, for int32 = 0
 	const arrLength int32 = 4 // Since the array length cannot be changed, to define value using variable, its necessary declarate as const
 	var intArr [arrLength]int32
@@ -33,10 +33,16 @@ func main() {
 	fmt.Println(&intArr[0])
 	//the next eleement location in memory will be +4 (int32) since its how much each element of this type takes of memory
 
+	// fmt recognize pointer to array, therefore returns array content it self, instead of memorry address ????
+	fmt.Println(&intArr)
+
 	// its possible initialize array like:
 	var intArr2 [arrLength]int32 = [arrLength]int32{1, 2, 3} //its possible use shorthand arrayName := [arrSize]type{n,n2,n3...}, its also possible let go infer the size -use-> [...]
 
 	fmt.Println(intArr2)
+	// Go treat func passing input as values, which means it copy the array passed, so can be useful use pointer on that case
+	// Go checks array size if affordable before iterate it
+	//
 
 	//SLICES - are just array with more functionalities.
 
